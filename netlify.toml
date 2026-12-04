@@ -15,3 +15,9 @@
   to = "/webinars/ai-blueprint-design-session-october"
   status = 301
   force = true
+
+# Unlisted internal page: keep out of search engines
+[[headers]]
+  for = "/meeting-calendar*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"

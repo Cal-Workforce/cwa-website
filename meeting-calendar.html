@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="/assets/favicon.ico">
+<title>CWA Meeting Calendar 2026-27 — California Workforce Association</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#E27A50; --coral-dark:#C9623B; --coral-tint:#F6E4DB; --coral-wash:#FBF0EA;
+    --navy:#1A375D; --navy-deep:#122842; --navy-tint:#3B5578; --navy-wash:#EAEEF3;
+    --ground:#FAF7F3; --white:#FFFFFF; --ink:#1A375D; --muted:#5B6A7D; --line:#E7DFD6;
+    --shadow:0 18px 48px -24px rgba(26,55,93,.28);
+    --shadow-sm:0 8px 24px -16px rgba(26,55,93,.35);
+    --radius:20px; --radius-lg:28px; --maxw:1100px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--ground);color:var(--ink);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;width:100%}
+  section{padding:72px 0}
+  h1,h2,h3{line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+  h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:800}
+  h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+  h3{font-size:1.1rem;letter-spacing:-.01em}
+  p{color:var(--muted)}
+  .lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--navy-tint);font-weight:400}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-dark);display:inline-block}
+  .hl{color:var(--coral)}
+  .btn{display:inline-flex;align-items:center;gap:.55em;font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:-.01em;padding:16px 30px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s var(--ease),color .2s;line-height:1}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 30px -12px rgba(226,122,80,.7)}
+  .btn-primary:hover{background:var(--coral-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--coral);color:var(--coral-dark);transform:translateY(-2px)}
+  .btn-arrow{transition:transform .25s var(--ease)}
+  .btn:hover .btn-arrow{transform:translateX(4px)}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+
+  header.site{position:sticky;top:0;z-index:60;background:#FAF7F3;border-bottom:1px solid rgba(231,223,214,.8)}
+  .site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+  .logo-img{height:54px;width:auto;display:block}
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a.navlink{font-size:.87rem;font-weight:500;color:var(--navy);transition:color .2s;position:relative;white-space:nowrap}
+  .nav a.navlink:hover{color:var(--coral-dark)}
+  .nav a.navlink::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--coral);transition:right .25s var(--ease)}
+  .nav a.navlink:hover::after{right:0}
+  .site .btn{padding:11px 20px;font-size:.87rem;white-space:nowrap}
+  .nav-item{position:relative;display:flex;align-items:center}
+  .subtoggle{font-family:inherit;background:none;border:none;cursor:pointer;font-size:.87rem;font-weight:500;color:var(--navy);display:inline-flex;align-items:center;gap:6px;padding:0;transition:color .2s;white-space:nowrap}
+  .subtoggle:hover,.has-sub:focus-within .subtoggle{color:var(--coral-dark)}
+  .subtoggle .caret{font-size:.66rem;color:var(--coral-dark);transition:transform .2s var(--ease)}
+  .has-sub:hover .caret,.subtoggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
+  .submenu{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(6px);min-width:210px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease);z-index:70}
+  .submenu::before{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}
+  .has-sub:hover .submenu,.has-sub:focus-within .submenu,.submenu.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .submenu a{display:block;padding:11px 14px;border-radius:9px;font-size:.92rem;font-weight:500;color:var(--navy);transition:background .18s,color .18s}
+  .submenu a:hover{background:var(--coral-wash);color:var(--coral-dark)}
+  .navtoggle{display:none;background:none;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+  .navtoggle span{display:block;width:20px;height:2px;background:var(--navy);margin:4px 0;border-radius:2px}
+  @media (max-width:1024px){
+    .nav{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--ground);border-bottom:1px solid var(--line);padding:8px 24px 20px;transform:translateY(-140%);transition:transform .3s var(--ease);box-shadow:var(--shadow)}
+    .nav.open{transform:translateY(0)}
+    .nav a.navlink{padding:14px 0;border-bottom:1px solid var(--line)}
+    .nav a.navlink::after{display:none}
+    .nav .btn{margin-top:14px;justify-content:center}
+    .navtoggle{display:block}
+    .nav-item{display:block}
+    .subtoggle{width:100%;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:1rem;font-weight:500}
+    .submenu{position:static;transform:none;opacity:1;visibility:hidden;display:none;min-width:0;background:transparent;border:none;box-shadow:none;padding:0 0 0 14px}
+    .submenu::before{display:none}
+    .submenu.open{display:block;visibility:visible}
+    .submenu,.submenu.open,.has-sub:hover .submenu,.has-sub:focus-within .submenu{transform:none;left:auto}
+    .submenu a{padding:13px 0;border-bottom:1px solid var(--line)}
+  }
+  .hero{position:relative;padding:72px 0 56px;overflow:hidden}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .lead{max-width:640px;margin-top:18px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:30px 0 4px}
+  .geo{position:absolute;border-radius:50%;z-index:1;pointer-events:none}
+  .hero .g1{width:440px;height:440px;top:-150px;right:-120px;background:var(--coral-wash)}
+  .hero .g2{width:180px;height:180px;bottom:20px;right:13%;border:2px solid var(--coral-tint)}
+  .hero .g3{width:14px;height:14px;top:26%;right:8%;background:var(--coral)}
+  .sec-head{max-width:720px;margin-bottom:34px}
+  .sec-head h2{margin:12px 0 0}
+  footer.site{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:52px 0;border-top:1px solid rgba(255,255,255,.08)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:space-between}
+  .foot-lockup .cwa{font-weight:800;font-size:1.35rem;color:var(--coral);letter-spacing:.02em}
+  .foot-lockup .ef{display:block;font-weight:500;font-size:.82rem;color:rgba(255,255,255,.8);text-transform:lowercase;margin-top:3px}
+  footer .tag{font-size:.85rem;margin-top:12px;max-width:260px}
+  footer nav{display:flex;gap:44px;flex-wrap:wrap}
+  footer .col h4{color:#fff;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  footer .col a{display:block;font-size:.92rem;padding:4px 0;transition:color .2s}
+  footer .col a:hover{color:var(--coral)}
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  @media (prefers-reduced-motion:reduce){ .js .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  @media (max-width:640px){ section{padding:56px 0} body{font-size:17px} .logo-img{height:44px} .hero-cta .btn{width:100%;justify-content:center} footer .wrap{flex-direction:column} footer nav{gap:28px} }
+
+  .webi-list{display:flex;flex-direction:column;gap:20px;margin-top:4px}
+  .wcard{display:grid;grid-template-columns:96px 1fr auto;gap:28px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:28px 32px;transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+  a.wcard:hover{border-color:var(--coral-tint);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .webi-h{font-size:1.5rem;margin:0 0 18px}
+  .webi-group+.webi-group{margin-top:52px}
+  .webi-empty{background:var(--white);border:1px dashed var(--line);border-radius:var(--radius);padding:26px 32px;font-size:1rem}
+  .wdate{width:96px;height:96px;border-radius:16px;background:var(--coral-wash);border:1px solid var(--coral-tint);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+  .wdate .mo{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-dark)}
+  .wdate .dy{font-size:2.1rem;font-weight:800;color:var(--navy);line-height:1;margin-top:2px}
+  .wbody .status{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-dark)}
+  .wbody h3{font-size:1.32rem;margin:7px 0 8px}
+  .wbody .wsum{font-size:1rem;color:var(--muted);max-width:640px}
+  .wmeta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:.88rem;font-weight:500;color:var(--navy);align-items:center}
+  .wmeta .sep{width:5px;height:5px;border-radius:50%;background:var(--coral);opacity:.6}
+  .wgo{flex:none;color:var(--coral-dark);font-weight:700;display:inline-flex;align-items:center;gap:.4em;white-space:nowrap}
+  .webi-note{margin-top:34px;font-size:.92rem;color:var(--muted)}
+  .webi-note a{color:var(--coral-dark);font-weight:600}
+  @media (max-width:760px){ .wcard{grid-template-columns:1fr;gap:16px} .wgo{justify-self:start} }
+
+  .cal-wrap{display:flex;flex-direction:column;gap:56px;padding-bottom:24px}
+  .stamp{font-size:.88rem;color:var(--muted);margin-top:14px;max-width:62ch}
+  .sec{display:flex;flex-direction:column;gap:18px}
+  .sec>p{max-width:68ch}
+  .sec h2{margin-top:2px}
+  .tablewrap{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
+  th{text-align:left;font-weight:700;font-size:.78rem;color:var(--navy);padding:14px 18px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+  td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td.name{color:var(--navy);font-weight:600;white-space:nowrap}
+  td.time{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .decide{background:var(--coral-wash);border-left:3px solid var(--coral);border-radius:0 var(--radius) var(--radius) 0;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+  .decide h2{font-size:1.35rem}
+  .decide ol{padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+  .decide strong{color:var(--navy)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .filters .lbl{font-size:.8rem;font-weight:600;color:var(--navy);margin-right:4px}
+  .chip{font:600 .82rem/1 'Sora',system-ui,sans-serif;border:1.5px solid var(--line);background:var(--white);color:var(--navy);padding:10px 15px;border-radius:999px;cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease)}
+  .chip:hover{border-color:var(--coral)}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.8rem}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;align-items:start}
+  @media (max-width:860px){.months{grid-template-columns:minmax(0,1fr)}}
+  .month{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;min-width:0}
+  .month[hidden],.ev[hidden]{display:none!important}
+  .mhead{margin:0;padding:16px 22px;font-weight:700;font-size:1.05rem;color:var(--navy);background:var(--navy-wash);border-bottom:1px solid var(--line)}
+  .evlist{list-style:none}
+  .ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+  .ev:last-child{border-bottom:0}
+  .when{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .dnum{font-weight:800;font-size:1.6rem;color:var(--navy);font-variant-numeric:tabular-nums}
+  .dday{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:6px}
+  .what{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .evtop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .what h4{margin:2px 0 0;font-weight:700;font-size:1rem;color:var(--navy);line-height:1.35}
+  .meta{font-size:.86rem;display:flex;flex-wrap:wrap;gap:0 8px}
+  .meta .time{color:var(--navy-tint);font-weight:600;font-variant-numeric:tabular-nums}
+  .note{margin-top:4px;font-size:.84rem;line-height:1.5}
+  .tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy-tint)}
+  .tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--dot)}
+  .t-ec{--dot:#1A375D}.t-board{--dot:#E27A50}.t-dir{--dot:#6B8BB5}.t-leg{--dot:#B07A2A}.t-opp{--dot:#3E8A6B}.t-re{--dot:#8A5AA8}.t-conf{--dot:#9AA6B5}
+  .pill{font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .s-set{color:#2F6B4F;background:#E5F0EA}
+  .s-agreed{color:#5B6A7D;background:#EEF0F3}
+  .s-proposed{color:#4A4F8C;background:#E9EAF6}
+  .s-tbd{color:#8A5A00;background:#FBF1D9}
+  .s-decide{color:#A23B22;background:#FBE6DF}
+  .ev[data-status="decide"]{box-shadow:inset 3px 0 0 #A23B22}
+  .ev[data-status="tbd"]{box-shadow:inset 3px 0 0 #8A5A00}
+  .sugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  @media (max-width:760px){.sugrid{grid-template-columns:minmax(0,1fr)}}
+  .sucard{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px 24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .suhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .suhead h3{font-size:1.05rem}
+  .count{font-size:.85rem;color:var(--muted);white-space:nowrap}.count b{font-size:1.5rem;font-weight:800;color:var(--navy);margin-right:4px}
+  .lead2{font-size:.85rem;color:var(--navy-tint)}
+  .gap{font-size:.78rem;font-weight:600}.gap.ok{color:#2F6B4F}.gap.short{color:#A23B22}
+  .sulist{list-style:none;margin-top:8px;display:flex;flex-direction:column}
+  .sulist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem;flex-wrap:wrap}
+  .nm{color:var(--navy);font-weight:600}
+  .unplaced{background:var(--navy-wash);border-radius:var(--radius);padding:18px 22px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+  .unplaced strong{color:var(--navy)}
+  .notes{font-size:.85rem;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:20px}
+  .notes p{max-width:80ch}
+</style>
+</head>
+<script>document.documentElement.className+=' js';</script>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="California Workforce Association home">
+      <img class="logo-img" src="/assets/logo-primary.png" alt="California Workforce Association" width="720" height="238" decoding="sync" fetchpriority="high">
+    </a>
+    <button class="navtoggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-about">About Us <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-about" role="menu" aria-label="About Us">
+          <a role="menuitem" href="/vision">Our Vision</a>
+          <a role="menuitem" href="/team">Our Team</a>
+          <a role="menuitem" href="/board">Our Board</a>
+          <a role="menuitem" href="/careers">Careers</a>
+          <a role="menuitem" href="/contact">Contact Us</a>
+        </div>
+      </div>
+      <a class="navlink" href="/advocacy">Advocacy</a>
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-members">Our Members <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-members" role="menu" aria-label="Our Members">
+          <a role="menuitem" href="/local-boards">Boards</a>
+          <a role="menuitem" href="/affiliates">Affiliates</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-conferences">Conferences <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-conferences" role="menu" aria-label="Conferences">
+          <a role="menuitem" href="/meeting-of-the-minds">Meeting of the Minds</a>
+          <a role="menuitem" href="/workcon">Workcon</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-resources">Resources <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-resources" role="menu" aria-label="Resources">
+          <a role="menuitem" href="/self-sufficiency-calculator">Self-Sufficiency Calculator</a>
+          <a role="menuitem" href="/webinars">Webinars</a>
+        </div>
+      </div>
+      <a class="navlink" href="/fellowship">Executive Fellowship</a>
+      <a class="btn btn-primary" href="/contact">Contact Us <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="geo g1" aria-hidden="true"></div>
+  <div class="geo g2" aria-hidden="true"></div>
+  <div class="geo g3" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal" style="display:block">2026-27 term · November 2026 to June 2027</span>
+    <h1 class="reveal d1" style="margin-top:14px">CWA meeting <span class="hl">calendar</span></h1>
+    <p class="lead reveal d2">Every Executive Committee, board, Monthly Directors' Meeting and committee meeting for the rest of the 2026-27 term, built from the cadences each group agreed to this fall.</p>
+    <p class="stamp reveal d2">Updated October 28, 2026. Capacity Building meeting dates are not included until Chris Donnelly and Rebecca Evans settle its cadence.</p>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap cal-wrap">
+
+  <div class="sec" aria-labelledby="cad">
+    <span class="eyebrow">Standing cadence</span>
+    <h2 id="cad">How each group meets</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Group</th><th>When</th><th>Time</th><th>Where</th><th>Basis</th></tr></thead>
+        <tbody>
+<tr><td class="name">Executive Committee</td><td>First Wednesday of the month. Meets the morning of Day 1 in board meeting months; November is the retreat.</td><td class="time">3:00–4:30 PM</td><td>Zoom</td><td>Monthly pattern since August; November regular meeting canceled October 7</td></tr>
+<tr><td class="name">Board of Directors</td><td>Quarterly, two days</td><td class="time">Varies</td><td>In person</td><td>December 3–4 in San Diego is set; March and June need dates</td></tr>
+<tr><td class="name">Monthly Directors&#x27; Meeting</td><td>Third Thursday, every month</td><td class="time">10:00–11:00 AM</td><td>Zoom</td><td>Standing; now carries the federal and state legislative updates</td></tr>
+<tr><td class="name">Legislative Committee</td><td>Third Thursday, working session. Chair, vice chair and staff plan the Wednesday of the week before.</td><td class="time">3:30–5:00 PM</td><td>Zoom</td><td>Set October 13; invites through June are out</td></tr>
+<tr><td class="name">Opportunities Committee</td><td>Second Wednesday; cancels when there is no substantive topic. Topic goes in the invite subject line.</td><td class="time">3:30–4:30 PM</td><td>Zoom</td><td>Nancy Cook and Brandon Evans, August 12; confirmed October 5</td></tr>
+<tr><td class="name">Race &amp; Equity Committee</td><td>Every other month, Wednesday afternoon</td><td class="time">2:00–3:30 PM (proposed)</td><td>Zoom</td><td>Tamia Brown and Luis Servin, August 12; dates below are proposed for their sign-off</td></tr>
+<tr><td class="name">Capacity Building Committee</td><td>Not yet set</td><td class="time">–</td><td>–</td><td>Cadence still to confirm with Chris Donnelly and Rebecca Evans</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec" aria-labelledby="su">
+    <span class="eyebrow">Committee sign-ups</span>
+    <h2 id="su">Who has signed up so far</h2>
+    <p>From the sign-up page as of October 28, two days before the October 30 deadline. Each count includes the chair and vice chair. 11 directors have confirmed online; 6 more signed an easel sheet on September 11 and have not reconfirmed.</p>
+    <div class="sugrid">
+      <article class="sucard">
+        <div class="suhead"><h3>Legislative Committee</h3><span class="count"><b>9</b> named</span></div>
+        <p class="lead2">Chair Jaime Gutierrez · Vice chair Hannah Lee</p>
+        <p class="gap ok">Within the 7–9 target</p>
+        <ul class="sulist"><li><span class="nm">Yolanda Castro</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">David Hubble</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Julieta Martinez</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Peggy Murphy</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Marlena Sessions</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Maiknue Vang</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Judith Velasco</span><span class="pill s-set">Confirmed online</span></li></ul>
+      </article><article class="sucard">
+        <div class="suhead"><h3>Opportunities Committee</h3><span class="count"><b>8</b> named</span></div>
+        <p class="lead2">Chair Nancy Cook · Vice chair Brandon Evans</p>
+        <p class="gap ok">Within the 7–9 target</p>
+        <ul class="sulist"><li><span class="nm">Jennie Bautista</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Reyna Villarreal</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Jan Vogel</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">Doris Foster</span><span class="pill s-tbd">Sept 11 sheet, not reconfirmed</span></li><li><span class="nm">Patty Virgen</span><span class="pill s-tbd">Sept 11 sheet, not reconfirmed</span></li><li><span class="nm">Bruce Wilson</span><span class="pill s-tbd">Sept 11 sheet, not reconfirmed</span></li></ul>
+      </article><article class="sucard">
+        <div class="suhead"><h3>Capacity Building Committee</h3><span class="count"><b>4</b> named</span></div>
+        <p class="lead2">Chair Chris Donnelly · Vice chair Rebecca Evans</p>
+        <p class="gap short">Needs 3 more to reach 7</p>
+        <ul class="sulist"><li><span class="nm">Rachel Bereza</span><span class="pill s-set">Confirmed online</span></li><li><span class="nm">David Thoeny</span><span class="pill s-tbd">Sept 11 sheet, not reconfirmed</span></li></ul>
+      </article><article class="sucard">
+        <div class="suhead"><h3>Race &amp; Equity Committee</h3><span class="count"><b>4</b> named</span></div>
+        <p class="lead2">Chair Tamia Brown · Vice chair Luis Servin</p>
+        <p class="gap short">Needs 3 more to reach 7</p>
+        <ul class="sulist"><li><span class="nm">Diana Ponce de Leon</span><span class="pill s-tbd">Sept 11 sheet, not reconfirmed</span></li><li><span class="nm">Andy Stone</span><span class="pill s-tbd">Sept 11 sheet, not reconfirmed</span></li></ul>
+      </article>
+    </div>
+    <div class="unplaced">
+      <p><strong>No committee yet (15 directors):</strong> Rhonda Boykin, Brad Gates, Enrique Arreola, Elizabeth Barber, Jason Buckingham, Charity Doronila, Sangeeta Durral, Cheren Kochen, Anita Maldonado, Sofia Navarro, Cindy Newton, Carlos de la Riva, Deanna Sverdlov, Michael Trogan, Tamara Walker.</p>
+      <p><strong>Officers and immediate past chair, exempt from a committee assignment:</strong> Dawn Boulanger, Heidi Marshall, Priscilla Lopez, Blake Konczal. Board Chair Yolanda Castro chose to join Legislative.</p>
+    </div>
+  </div>
+
+  <div class="decide" role="region" aria-labelledby="dec">
+    <h2 id="dec">Six things to settle before this goes out</h2>
+    <ol>
+<li><strong>Opportunities and the Legislative planning call share a slot.</strong> Both sit at 3:30 PM on the second Wednesday (November 11 and December 9 are already on the calendar for the planning call). Moving the planning call to the Tuesday of that week clears every month.</li>
+<li><strong>November 11 is Veterans Day.</strong> The first Opportunities meeting would land on a county holiday. Wednesday, November 18 is open.</li>
+<li><strong>March and June board meetings have no dates.</strong> The March and June Executive Committee meetings move with them. Last year ran March 5–6 in Sacramento and June 4.</li>
+<li><strong>December 17 Legislative Committee is unclear.</strong> The invite is still live, though the October 15 plan assumed no committee meeting between the December 2 Planning Session and January 21. The Monthly Directors&#x27; Meeting that morning stays on.</li>
+<li><strong>May 20 is WorkCon&#x27;s final day.</strong> The Monthly Directors&#x27; Meeting and the Legislative Committee both land on it. May 27 works for both and puts the Legislative Committee after the May Revision.</li>
+<li><strong>Race &amp; Equity dates are a proposal.</strong> Third Wednesday of December, February, April and June keeps clear of WorkCon and the other standing meetings. You committed to share the schedule with Tamia and Luis before publishing it.</li>
+    </ol>
+  </div>
+
+  <div class="sec" aria-labelledby="cal">
+    <span class="eyebrow">Month by month</span>
+    <h2 id="cal">Meeting dates</h2>
+    <div class="filters" role="group" aria-label="Show meetings for">
+      <span class="lbl">Show</span>
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="ec" aria-pressed="false">Executive Committee</button>
+      <button class="chip" type="button" data-f="board" aria-pressed="false">Board</button>
+      <button class="chip" type="button" data-f="dir" aria-pressed="false">Directors&#x27; Meeting</button>
+      <button class="chip" type="button" data-f="leg" aria-pressed="false">Legislative</button>
+      <button class="chip" type="button" data-f="opp" aria-pressed="false">Opportunities</button>
+      <button class="chip" type="button" data-f="re" aria-pressed="false">Race &amp; Equity</button>
+      <button class="chip" type="button" data-f="decide" aria-pressed="false">Needs a decision</button>
+      </div>
+    <div class="legend" aria-label="Status key">
+      <span><span class="pill s-set">On calendar</span> invite already sent</span>
+      <span><span class="pill s-agreed">Agreed cadence</span> date follows the cadence; invite not sent</span>
+      <span><span class="pill s-proposed">Proposed</span> awaiting chair sign-off</span>
+      <span><span class="pill s-tbd">Date to set</span></span>
+      <span><span class="pill s-decide">Needs a decision</span></span>
+    </div>
+    <div class="months">
+<section class="month" id="m-2026-11">
+  <h3 class="mhead">November 2026</h3>
+  <ol class="evlist">
+<li class="ev" data-body="leg" data-status="decide">
+  <div class="when"><span class="dnum">11</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-decide">Needs a decision</span></div>
+    <h4>Legislative Committee planning call (chair, vice chair, staff)</h4>
+    <p class="meta"><span class="time">3:30–4:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">On calendar, but overlaps Opportunities and falls on Veterans Day.</p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="decide">
+  <div class="when"><span class="dnum">11</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-decide">Needs a decision</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">Veterans Day, and the same slot as the Legislative planning call. Suggest Wednesday, November 18.</p>
+  </div>
+</li>
+<li class="ev" data-body="ec" data-status="set">
+  <div class="when"><span class="dnum">12</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Executive Committee Retreat, Day 1</h4>
+    <p class="meta"><span class="time">1:00–5:00 PM</span><span aria-hidden="true">·</span><span>World Economic Forum, Centre for the Fourth Industrial Revolution, Presidio</span></p>
+    <p class="note">Replaces the November regular meeting.</p>
+  </div>
+</li>
+<li class="ev" data-body="ec" data-status="set">
+  <div class="when"><span class="dnum">13</span><span class="dday">Fri</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Executive Committee Retreat, Day 2</h4>
+    <p class="meta"><span class="time">8:00 AM–12:00 PM</span><span aria-hidden="true">·</span><span>World Economic Forum, Centre for the Fourth Industrial Revolution, Presidio</span></p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="set">
+  <div class="when"><span class="dnum">19</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-set">On calendar</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="set">
+  <div class="when"><span class="dnum">19</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="month" id="m-2026-12">
+  <h3 class="mhead">December 2026</h3>
+  <ol class="evlist">
+<li class="ev" data-body="leg" data-status="agreed">
+  <div class="when"><span class="dnum">2</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Legislative Planning Session</h4>
+    <p class="meta"><span class="time">10:00 AM–4:00 PM</span><span aria-hidden="true">·</span><span>San Diego, ahead of the board meeting</span></p>
+    <p class="note">Reviews the legislative needs survey (responses due November 20). Registration through Ticket Tailor.</p>
+  </div>
+</li>
+<li class="ev" data-body="ec" data-status="set">
+  <div class="when"><span class="dnum">3</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Executive Committee</h4>
+    <p class="meta"><span class="time">8:00–10:00 AM</span><span aria-hidden="true">·</span><span>Town and Country Resort, San Diego</span></p>
+  </div>
+</li>
+<li class="ev" data-body="board" data-status="set">
+  <div class="when"><span class="dnum">3</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-board">Board of Directors</span><span class="pill s-set">On calendar</span></div>
+    <h4>Quarterly Board Meeting, Day 1</h4>
+    <p class="meta"><span class="time">10:30 AM–5:00 PM</span><span aria-hidden="true">·</span><span>Town and Country Resort, San Diego</span></p>
+  </div>
+</li>
+<li class="ev" data-body="board" data-status="set">
+  <div class="when"><span class="dnum">4</span><span class="dday">Fri</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-board">Board of Directors</span><span class="pill s-set">On calendar</span></div>
+    <h4>Quarterly Board Meeting, Day 2</h4>
+    <p class="meta"><span class="time">8:00 AM–12:00 PM</span><span aria-hidden="true">·</span><span>Town and Country Resort, San Diego</span></p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="decide">
+  <div class="when"><span class="dnum">9</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-decide">Needs a decision</span></div>
+    <h4>Legislative Committee planning call (chair, vice chair, staff)</h4>
+    <p class="meta"><span class="time">3:30–4:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">On calendar, but overlaps Opportunities.</p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="decide">
+  <div class="when"><span class="dnum">9</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-decide">Needs a decision</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">Same slot as the Legislative planning call.</p>
+  </div>
+</li>
+<li class="ev" data-body="re" data-status="proposed">
+  <div class="when"><span class="dnum">16</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-re">Race &amp; Equity Committee</span><span class="pill s-proposed">Proposed</span></div>
+    <h4>Race &amp; Equity Committee</h4>
+    <p class="meta"><span class="time">2:00–3:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">First meeting under the every-other-month cadence. Confirm with Tamia Brown and Luis Servin.</p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="agreed">
+  <div class="when"><span class="dnum">17</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">Holds the third-Thursday slot two weeks after San Diego. Kelli&#x27;s current invite covers October and November only.</p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="decide">
+  <div class="when"><span class="dnum">17</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-decide">Needs a decision</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">Still on the calendar, but the October 15 planning call assumed no committee meeting between December 2 and January 21.</p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="month" id="m-2027-01">
+  <h3 class="mhead">January 2027</h3>
+  <ol class="evlist">
+<li class="ev" data-body="ec" data-status="agreed">
+  <div class="when"><span class="dnum">6</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Executive Committee</h4>
+    <p class="meta"><span class="time">3:00–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="agreed">
+  <div class="when"><span class="dnum">13</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="agreed">
+  <div class="when"><span class="dnum">21</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="set">
+  <div class="when"><span class="dnum">21</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">Legislative priorities set by January.</p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="month" id="m-2027-02">
+  <h3 class="mhead">February 2027</h3>
+  <ol class="evlist">
+<li class="ev" data-body="ec" data-status="agreed">
+  <div class="when"><span class="dnum">3</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Executive Committee</h4>
+    <p class="meta"><span class="time">3:00–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="agreed">
+  <div class="when"><span class="dnum">10</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="re" data-status="proposed">
+  <div class="when"><span class="dnum">17</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-re">Race &amp; Equity Committee</span><span class="pill s-proposed">Proposed</span></div>
+    <h4>Race &amp; Equity Committee</h4>
+    <p class="meta"><span class="time">2:00–3:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="agreed">
+  <div class="when"><span class="dnum">18</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="set">
+  <div class="when"><span class="dnum">18</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">Lands in the week of the bill introduction deadline.</p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="month" id="m-2027-03">
+  <h3 class="mhead">March 2027</h3>
+  <ol class="evlist">
+<li class="ev" data-body="ec" data-status="tbd">
+  <div class="when"><span class="dnum">—</span><span class="dday">TBD</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-tbd">Date to set</span></div>
+    <h4>Executive Committee</h4>
+    <p class="meta"><span class="time">Morning of board meeting Day 1</span><span aria-hidden="true">·</span><span>With the board meeting</span></p>
+    <p class="note">Moves with the March board meeting, as in December. If no March board meeting, the regular date is Wednesday, March 3.</p>
+  </div>
+</li>
+<li class="ev" data-body="board" data-status="tbd">
+  <div class="when"><span class="dnum">—</span><span class="dday">TBD</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-board">Board of Directors</span><span class="pill s-tbd">Date to set</span></div>
+    <h4>Quarterly Board Meeting (two days)</h4>
+    <p class="meta"><span class="time">Date to set</span><span aria-hidden="true">·</span><span>Venue to set</span></p>
+    <p class="note">No date on the calendar yet. Last year&#x27;s March meeting ran Thursday–Friday, March 5–6, at SETA in Sacramento.</p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="agreed">
+  <div class="when"><span class="dnum">10</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="agreed">
+  <div class="when"><span class="dnum">18</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="set">
+  <div class="when"><span class="dnum">18</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="month" id="m-2027-04">
+  <h3 class="mhead">April 2027</h3>
+  <ol class="evlist">
+<li class="ev" data-body="ec" data-status="agreed">
+  <div class="when"><span class="dnum">7</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Executive Committee</h4>
+    <p class="meta"><span class="time">3:00–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="agreed">
+  <div class="when"><span class="dnum">14</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="agreed">
+  <div class="when"><span class="dnum">15</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="set">
+  <div class="when"><span class="dnum">15</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="re" data-status="proposed">
+  <div class="when"><span class="dnum">21</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-re">Race &amp; Equity Committee</span><span class="pill s-proposed">Proposed</span></div>
+    <h4>Race &amp; Equity Committee</h4>
+    <p class="meta"><span class="time">2:00–3:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="month" id="m-2027-05">
+  <h3 class="mhead">May 2027</h3>
+  <ol class="evlist">
+<li class="ev" data-body="ec" data-status="agreed">
+  <div class="when"><span class="dnum">5</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Executive Committee</h4>
+    <p class="meta"><span class="time">3:00–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="agreed">
+  <div class="when"><span class="dnum">12</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="conf" data-status="set">
+  <div class="when"><span class="dnum">18</span><span class="dday">Tue</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-conf">Conference</span><span class="pill s-set">On calendar</span></div>
+    <h4>WorkCon 2027</h4>
+    <p class="meta"><span class="time">May 18–20</span><span aria-hidden="true">·</span><span>Town and Country Resort, San Diego</span></p>
+    <p class="note">Shown for planning around it.</p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="decide">
+  <div class="when"><span class="dnum">20</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-decide">Needs a decision</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">Falls on WorkCon&#x27;s final day. Move to May 27 or hold it in person at WorkCon.</p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="decide">
+  <div class="when"><span class="dnum">20</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-decide">Needs a decision</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+    <p class="note">On calendar for WorkCon&#x27;s final day. Move to May 27, which also lands after the May Revision.</p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="month" id="m-2027-06">
+  <h3 class="mhead">June 2027</h3>
+  <ol class="evlist">
+<li class="ev" data-body="ec" data-status="tbd">
+  <div class="when"><span class="dnum">—</span><span class="dday">TBD</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-ec">Executive Committee</span><span class="pill s-tbd">Date to set</span></div>
+    <h4>Executive Committee</h4>
+    <p class="meta"><span class="time">Morning of board meeting Day 1</span><span aria-hidden="true">·</span><span>With the board meeting</span></p>
+    <p class="note">Moves with the June board meeting. If no June board meeting, the regular date is Wednesday, June 2.</p>
+  </div>
+</li>
+<li class="ev" data-body="board" data-status="tbd">
+  <div class="when"><span class="dnum">—</span><span class="dday">TBD</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-board">Board of Directors</span><span class="pill s-tbd">Date to set</span></div>
+    <h4>Quarterly Board Meeting and officer elections</h4>
+    <p class="meta"><span class="time">Date to set</span><span aria-hidden="true">·</span><span>Venue to set</span></p>
+    <p class="note">No date on the calendar yet. The 2026 June meeting and elections were June 4.</p>
+  </div>
+</li>
+<li class="ev" data-body="opp" data-status="agreed">
+  <div class="when"><span class="dnum">9</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-opp">Opportunities Committee</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Opportunities Committee</h4>
+    <p class="meta"><span class="time">3:30–4:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="re" data-status="proposed">
+  <div class="when"><span class="dnum">16</span><span class="dday">Wed</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-re">Race &amp; Equity Committee</span><span class="pill s-proposed">Proposed</span></div>
+    <h4>Race &amp; Equity Committee</h4>
+    <p class="meta"><span class="time">2:00–3:30 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="dir" data-status="agreed">
+  <div class="when"><span class="dnum">17</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-dir">Directors&#x27; Meeting</span><span class="pill s-agreed">Agreed cadence</span></div>
+    <h4>Monthly Directors&#x27; Meeting</h4>
+    <p class="meta"><span class="time">10:00–11:00 AM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+<li class="ev" data-body="leg" data-status="set">
+  <div class="when"><span class="dnum">17</span><span class="dday">Thu</span></div>
+  <div class="what">
+    <div class="evtop"><span class="tag t-leg">Legislative Committee</span><span class="pill s-set">On calendar</span></div>
+    <h4>Legislative Committee</h4>
+    <p class="meta"><span class="time">3:30–5:00 PM</span><span aria-hidden="true">·</span><span>Zoom</span></p>
+  </div>
+</li>
+  </ol>
+</section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p>Sources: Outlook invites for the Legislative Committee, Monthly Directors' Meeting, retreat and December meetings; the August 12 Opportunities and Race &amp; Equity planning calls; the October 5, 7, 13 and 15 meeting notes.</p>
+    <p>Sign-up data: cwa-committee-signup.netlify.app, read October 28, 2026. A test entry was excluded.</p>
+    <p>Not shown: CWA Foundation board meetings, AI Blueprint webinars and Executive Fellowship sessions, which run on their own schedules.</p>
+  </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip')),evs=[].slice.call(document.querySelectorAll('.ev')),months=[].slice.call(document.querySelectorAll('.month'));
+  function apply(f){
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});
+    evs.forEach(function(e){e.hidden=!(f==='all'||e.dataset.body===f||(f==='decide'&&(e.dataset.status==='decide'||e.dataset.status==='tbd')))});
+    months.forEach(function(m){m.hidden=!m.querySelector('.ev:not([hidden])')});
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.f)})});
+})();
+</script>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="foot-lockup"><span class="cwa">CWA</span><span class="ef">california workforce association</span></div>
+      <p class="tag">The champion of California's local workforce boards.</p>
+    </div>
+    <nav aria-label="Footer">
+      <div class="col"><h4>Explore</h4><a href="/vision">Our Vision</a><a href="/advocacy">Advocacy</a><a href="/fellowship">Executive Fellowship</a></div>
+      <div class="col"><h4>Our Members</h4><a href="/local-boards">Boards</a><a href="/affiliates">Affiliates</a><a href="/board">Our Board</a></div>
+      <div class="col"><h4>Connect</h4><a href="/contact">Contact</a><a href="https://lp.constantcontactpages.com/su/ulX0Ntk/CWAdistributionlist" target="_blank" rel="noopener">Newsletter</a><a href="/webinars">Webinars</a></div>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+  (function(){
+    var t=document.querySelector('.navtoggle'),n=document.getElementById('primary-nav');
+    if(!t)return;
+    t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);});
+    n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');t.setAttribute('aria-expanded','false');}});
+  })();
+  (function(){
+    var items=[].slice.call(document.querySelectorAll('.has-sub'));
+    function closeAll(except){items.forEach(function(it){if(it!==except){it.querySelector('.submenu').classList.remove('open');it.querySelector('.subtoggle').setAttribute('aria-expanded','false');}});}
+    items.forEach(function(it){
+      var btn=it.querySelector('.subtoggle'),menu=it.querySelector('.submenu');
+      if(!btn||!menu)return;
+      btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);closeAll(it);});
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.has-sub'))closeAll(null);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+  })();
+</script>
+</body>
+</html>
