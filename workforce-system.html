@@ -305,7 +305,10 @@
   .faq summary::after{content:"+";color:var(--coral-dark);font-weight:700}
   .faq details[open] summary::after{content:"–"}
   .faq details p{margin-top:12px;font-size:1rem}
-  .closing{background:var(--navy-deep);padding:80px 0}
+  .closing{background:var(--navy-deep);padding:80px 0;scroll-margin-top:90px}
+  .closing .wfs-head p{color:#c9d2de}
+  .closing .dtool p{color:var(--muted)}
+  .closing .dtool p.dnote{color:var(--coral-dark)}
   .closing h2{color:#fff}
   .closing p{color:#c9d2de}
   .closing .eyebrow{color:var(--coral)}
@@ -326,10 +329,6 @@
   }
 
   /* Boards by district */
-  .dist{background:var(--navy);color:#C7D0DC;padding:80px 0;scroll-margin-top:90px}
-  .dist .eyebrow{color:#F6B79A}
-  .dist .wfs-head h2{color:#fff}
-  .dist .wfs-head p{color:#C7D0DC}
   .dtool{background:#fff;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow);color:var(--muted)}
   .dchambers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
   .dchambers button{font:inherit;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--ground);color:var(--navy);cursor:pointer}
@@ -427,10 +426,10 @@
       <a href="#funding">How the money moves</a>
       <a href="#serve">Who boards serve</a>
       <a href="#work">What boards do</a>
-      <a href="#districts">Boards by district</a>
       <a href="#results">Accountability</a>
       <a href="#ahead">What&rsquo;s ahead</a>
       <a href="#faq">Questions</a>
+      <a href="#districts">Boards in your district</a>
     </nav>
   </div>
 </section>
@@ -545,29 +544,6 @@
   </div>
 </section>
 
-<section class="dist" id="districts" aria-labelledby="di-h">
-  <div class="wrap">
-    <div class="wfs-head reveal">
-      <span class="eyebrow">Boards by district</span>
-      <h2 id="di-h">Find the local boards that serve a district.</h2>
-      <p>Choose an Assembly, State Senate, or U.S. House district to see the local workforce development boards that serve its residents, and how much of the district each one covers.</p>
-    </div>
-    <div class="dtool">
-      <div class="dchambers" role="radiogroup" aria-label="Legislative body">
-        <button type="button" role="radio" aria-checked="true" data-c="a">Assembly</button>
-        <button type="button" role="radio" aria-checked="false" data-c="s">State Senate</button>
-        <button type="button" role="radio" aria-checked="false" data-c="h">U.S. House</button>
-      </div>
-      <div class="dpick">
-        <label for="dsel">District and legislator</label>
-        <select id="dsel"></select>
-      </div>
-      <div class="dres" id="dres" aria-live="polite"><p class="dempty">Choose a district to see its local boards.</p></div>
-    </div>
-    <p class="dsrc">Boards that serve at least 1% of a district&rsquo;s residents, from the California Workforce Association&rsquo;s analysis of 2020 Census blocks. Assembly and State Senate districts are the lines drawn in 2021. U.S. House districts are the lines California voters approved in Proposition 50, which take effect January 3, 2027, with the members elected November 3, 2026. Legislators as of December 5, 2026. Maps use the same district lines and local area boundaries built from 2020 Census county and city boundaries.</p>
-  </div>
-</section>
-
 <section class="wfs-sec" id="results" aria-labelledby="re-h">
   <div class="wrap">
     <div class="wfs-head reveal">
@@ -652,21 +628,40 @@
 
 <div class="wrap" style="padding-bottom:56px"><p class="src">Sources: Workforce Innovation and Opportunity Act (Public Law 113-128) and U.S. Department of Labor regulations at 20 CFR Parts 679, 680, and 681; CWA analysis of U.S. Department of Labor WIOA public use data and California Employment Development Department labor market data; CWA local area roster and board membership records.</p></div>
 
-<section class="closing" aria-labelledby="close-h">
-  <div class="wrap closing-grid">
-    <div class="reveal">
+<section class="closing" id="districts" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="wfs-head reveal">
       <span class="eyebrow">Meet the boards in your district</span>
-      <h2 id="close-h" style="margin-top:12px">Local boards are ready to show you their work.</h2>
-      <p style="margin-top:16px">We can brief you or your staff and arrange a visit with the boards that serve your constituents.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="https://calworkforce.org/local-boards">Find a local board <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost-light" href="https://calworkforce.org/contact">Contact CWA</a>
-      </div>
+      <h2 id="close-h" style="margin-top:12px">Find the local boards that serve a district.</h2>
+      <p style="margin-top:16px">Choose an Assembly, State Senate, or U.S. House district to see the local workforce development boards that serve its residents, with a map of the part of the district each one covers.</p>
     </div>
-    <div class="contact reveal d1">
-      <h3>Adam Peck</h3>
-      <p>Executive Director, California Workforce Association</p>
-      <p style="margin-top:12px">559-967-1488<br><a class="mail" href="mailto:apeck@calworkforce.org">apeck@calworkforce.org</a></p>
+    <div class="dtool">
+      <div class="dchambers" role="radiogroup" aria-label="Legislative body">
+        <button type="button" role="radio" aria-checked="true" data-c="a">Assembly</button>
+        <button type="button" role="radio" aria-checked="false" data-c="s">State Senate</button>
+        <button type="button" role="radio" aria-checked="false" data-c="h">U.S. House</button>
+      </div>
+      <div class="dpick">
+        <label for="dsel">District and legislator</label>
+        <select id="dsel"></select>
+      </div>
+      <div class="dres" id="dres" aria-live="polite"><p class="dempty">Choose a district to see its local boards.</p></div>
+    </div>
+    <p class="dsrc">Boards that serve at least 1% of a district&rsquo;s residents, from the California Workforce Association&rsquo;s analysis of 2020 Census blocks. Assembly and State Senate districts are the lines drawn in 2021. U.S. House districts are the lines California voters approved in Proposition 50, which take effect January 3, 2027, with the members elected November 3, 2026. Legislators as of December 5, 2026. Maps use the same district lines and local area boundaries built from 2020 Census county and city boundaries.</p>
+    <div class="closing-grid" style="margin-top:48px">
+      <div class="reveal">
+        <h3 style="color:#fff;font-size:1.4rem">Local boards are ready to show you their work.</h3>
+        <p style="margin-top:12px">We can brief you or your staff and arrange a visit with the boards that serve your constituents.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://calworkforce.org/local-boards">See all local boards <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost-light" href="https://calworkforce.org/contact">Contact CWA</a>
+        </div>
+      </div>
+      <div class="contact reveal d1">
+        <h3>Adam Peck</h3>
+        <p>Executive Director, California Workforce Association</p>
+        <p style="margin-top:12px">559-967-1488<br><a class="mail" href="mailto:apeck@calworkforce.org">apeck@calworkforce.org</a></p>
+      </div>
     </div>
   </div>
 </section>
