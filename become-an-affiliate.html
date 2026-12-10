@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="/assets/favicon.ico">
+<title>Become an Affiliate Member — California Workforce Association</title>
+<meta name="description" content="Join California's workforce development network as a CWA affiliate member. $1,500 per year, 15% off conferences, and direct access to California's local workforce boards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --coral:#E27A50; --coral-dark:#C9623B; --coral-tint:#F6E4DB; --coral-wash:#FBF0EA;
+    --navy:#1A375D; --navy-deep:#122842; --navy-tint:#3B5578; --navy-wash:#EAEEF3;
+    --ground:#FAF7F3; --white:#FFFFFF; --ink:#1A375D; --muted:#5B6A7D; --line:#E7DFD6;
+    --shadow:0 18px 48px -24px rgba(26,55,93,.28);
+    --shadow-sm:0 8px 24px -16px rgba(26,55,93,.35);
+    --radius:20px; --radius-lg:28px; --maxw:1100px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--ground);color:var(--ink);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;width:100%}
+  section{padding:72px 0}
+  h1,h2,h3{line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+  h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:800}
+  h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+  h3{font-size:1.1rem;letter-spacing:-.01em}
+  p{color:var(--muted)}
+  .lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--navy-tint);font-weight:400}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-dark);display:inline-block}
+  .hl{color:var(--coral)}
+  .btn{display:inline-flex;align-items:center;gap:.55em;font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:-.01em;padding:16px 30px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s var(--ease),color .2s;line-height:1}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 30px -12px rgba(226,122,80,.7)}
+  .btn-primary:hover{background:var(--coral-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--coral);color:var(--coral-dark);transform:translateY(-2px)}
+  .btn-arrow{transition:transform .25s var(--ease)}
+  .btn:hover .btn-arrow{transform:translateX(4px)}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+
+  header.site{position:sticky;top:0;z-index:60;background:#FAF7F3;border-bottom:1px solid rgba(231,223,214,.8)}
+  .site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+  .logo-img{height:54px;width:auto;display:block}
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a.navlink{font-size:.87rem;font-weight:500;color:var(--navy);transition:color .2s;position:relative;white-space:nowrap}
+  .nav a.navlink:hover{color:var(--coral-dark)}
+  .nav a.navlink::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--coral);transition:right .25s var(--ease)}
+  .nav a.navlink:hover::after{right:0}
+  .site .btn{padding:11px 20px;font-size:.87rem;white-space:nowrap}
+  .nav-item{position:relative;display:flex;align-items:center}
+  .subtoggle{font-family:inherit;background:none;border:none;cursor:pointer;font-size:.87rem;font-weight:500;color:var(--navy);display:inline-flex;align-items:center;gap:6px;padding:0;transition:color .2s;white-space:nowrap}
+  .subtoggle:hover,.has-sub:focus-within .subtoggle{color:var(--coral-dark)}
+  .subtoggle .caret{font-size:.66rem;color:var(--coral-dark);transition:transform .2s var(--ease)}
+  .has-sub:hover .caret,.subtoggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
+  .submenu{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(6px);min-width:210px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease);z-index:70}
+  .submenu::before{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}
+  .has-sub:hover .submenu,.has-sub:focus-within .submenu,.submenu.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .submenu a{display:block;padding:11px 14px;border-radius:9px;font-size:.92rem;font-weight:500;color:var(--navy);transition:background .18s,color .18s}
+  .submenu a:hover{background:var(--coral-wash);color:var(--coral-dark)}
+  .navtoggle{display:none;background:none;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+  .navtoggle span{display:block;width:20px;height:2px;background:var(--navy);margin:4px 0;border-radius:2px}
+  @media (max-width:1024px){
+    .nav{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--ground);border-bottom:1px solid var(--line);padding:8px 24px 20px;transform:translateY(-140%);transition:transform .3s var(--ease);box-shadow:var(--shadow)}
+    .nav.open{transform:translateY(0)}
+    .nav a.navlink{padding:14px 0;border-bottom:1px solid var(--line)}
+    .nav a.navlink::after{display:none}
+    .nav .btn{margin-top:14px;justify-content:center}
+    .navtoggle{display:block}
+    .nav-item{display:block}
+    .subtoggle{width:100%;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:1rem;font-weight:500}
+    .submenu{position:static;transform:none;opacity:1;visibility:hidden;display:none;min-width:0;background:transparent;border:none;box-shadow:none;padding:0 0 0 14px}
+    .submenu::before{display:none}
+    .submenu.open{display:block;visibility:visible}
+    .submenu,.submenu.open,.has-sub:hover .submenu,.has-sub:focus-within .submenu{transform:none;left:auto}
+    .submenu a{padding:13px 0;border-bottom:1px solid var(--line)}
+  }
+  .hero{position:relative;padding:72px 0 56px;overflow:hidden}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .lead{max-width:640px;margin-top:18px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:30px 0 4px}
+  .geo{position:absolute;border-radius:50%;z-index:1;pointer-events:none}
+  .hero .g1{width:440px;height:440px;top:-150px;right:-120px;background:var(--coral-wash)}
+  .hero .g2{width:180px;height:180px;bottom:20px;right:13%;border:2px solid var(--coral-tint)}
+  .hero .g3{width:14px;height:14px;top:26%;right:8%;background:var(--coral)}
+  .sec-head{max-width:720px;margin-bottom:34px}
+  .sec-head h2{margin:12px 0 0}
+  footer.site{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:52px 0;border-top:1px solid rgba(255,255,255,.08)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:space-between}
+  .foot-lockup .cwa{font-weight:800;font-size:1.35rem;color:var(--coral);letter-spacing:.02em}
+  .foot-lockup .ef{display:block;font-weight:500;font-size:.82rem;color:rgba(255,255,255,.8);text-transform:lowercase;margin-top:3px}
+  footer .tag{font-size:.85rem;margin-top:12px;max-width:260px}
+  footer nav{display:flex;gap:44px;flex-wrap:wrap}
+  footer .col h4{color:#fff;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  footer .col a{display:block;font-size:.92rem;padding:4px 0;transition:color .2s}
+  footer .col a:hover{color:var(--coral)}
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  @media (prefers-reduced-motion:reduce){ .js .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  @media (max-width:640px){ section{padding:56px 0} body{font-size:17px} .logo-img{height:44px} .hero-cta .btn{width:100%;justify-content:center} footer .wrap{flex-direction:column} footer nav{gap:28px} }
+  /* ---- Affiliate application page ---- */
+  .a-hero{background:var(--navy);position:relative;overflow:hidden;padding:80px 0 72px}
+  .a-hero .wrap{position:relative;z-index:2}
+  .a-hero .eyebrow{color:var(--coral)}
+  .a-hero h1{color:#fff;margin:14px 0 18px;max-width:760px}
+  .a-hero .lead{color:rgba(255,255,255,.82);max-width:640px}
+  .a-hero .c1{position:absolute;border-radius:50%;width:460px;height:460px;top:-170px;right:-110px;border:2px solid rgba(226,122,80,.22)}
+  .a-hero .c2{position:absolute;border-radius:50%;width:150px;height:150px;bottom:-50px;right:16%;background:rgba(226,122,80,.12)}
+  .a-hero .c3{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--coral);top:30%;right:9%}
+  .price{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:30px;padding:16px 24px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.06);color:#fff}
+  .price strong{font-size:1.9rem;font-weight:800;color:var(--coral);letter-spacing:-.02em}
+  .price span{font-size:.95rem;font-weight:500;color:rgba(255,255,255,.88)}
+  .price .dot{color:var(--coral)}
+  .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .bcard{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:12px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px}
+  .bcard .ico{font-size:1.6rem;line-height:1}
+  .bcard h3{font-size:1.1rem}
+  .bcard p{font-size:.95rem;line-height:1.6;flex:1}
+  .hlpill{align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--coral-dark);background:var(--coral-wash);border:1px solid var(--coral-tint);border-radius:999px;padding:6px 12px;margin-top:6px}
+  .bcard.wide{grid-column:1/-1}
+  .who{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:30px 30px 28px}
+  .who h2{font-size:1.5rem;margin-bottom:6px}
+  .who p.sub{margin-bottom:18px;font-size:1rem}
+  .pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pills span{font-size:.88rem;font-weight:500;color:var(--navy);background:var(--navy-wash);border-radius:999px;padding:8px 16px}
+  .formcard{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:40px}
+  .formcard h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+  .formcard .formsub{margin:10px 0 26px;font-size:1rem;max-width:640px}
+  fieldset{border:none;margin:0 0 30px;padding:0}
+  legend{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-dark);padding:0 0 14px;border-bottom:1px solid var(--line);width:100%;margin-bottom:18px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+  .grid2 .field{margin-bottom:0}
+  .grid2{margin-bottom:18px}
+  .field label,.field .lbl{font-size:.88rem;font-weight:600;color:var(--navy)}
+  .field .req{color:var(--coral-dark)}
+  .field .help{font-size:.8rem;color:var(--muted)}
+  .field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=url],.field select,.field textarea{font-family:inherit;font-size:.95rem;color:var(--navy);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--coral-tint);border-color:var(--coral)}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#B3261E}
+  .err{display:none;font-size:.8rem;font-weight:600;color:#B3261E}
+  .field.invalid .err,.consent.invalid .err{display:block}
+  .feecall{background:var(--coral-wash);border:1px solid var(--coral-tint);border-radius:12px;padding:20px 24px;margin:6px 0 22px}
+  .feecall strong{color:var(--navy)}
+  .feecall .fee{font-size:1.15rem;font-weight:700;color:var(--navy);display:block;margin-bottom:6px}
+  .feecall p{font-size:.92rem;color:var(--navy-tint)}
+  .consent{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-start;margin:6px 0 24px}
+  .consent input{width:20px;height:20px;margin-top:3px;accent-color:var(--coral-dark);flex:none}
+  .consent label{flex:1;min-width:220px;font-size:.92rem;color:var(--navy)}
+  .consent .err{flex-basis:100%}
+  .submitrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .submitrow .q{font-size:.92rem}
+  .submitrow .q a{color:var(--coral-dark);font-weight:600}
+  .submitrow button{border:none;cursor:pointer}
+  .success{display:none;background:#EAF5EC;border:1px solid #B9DDC0;border-radius:12px;padding:30px 32px}
+  .success h3{font-size:1.35rem;color:#1E6B34;margin-bottom:8px}
+  .success p{color:#2B5A38;font-size:1rem}
+  .endnote{text-align:center;font-size:.88rem;padding:8px 0 44px}
+  @media (max-width:640px){ .formcard{padding:26px 20px} .a-hero{padding:56px 0} .submitrow .btn{width:100%;justify-content:center} }
+</style>
+</head>
+<script>document.documentElement.className+=' js';</script>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="California Workforce Association home">
+      <img class="logo-img" src="/assets/logo-primary.png" alt="California Workforce Association" width="720" height="238" decoding="sync" fetchpriority="high">
+    </a>
+    <button class="navtoggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-about">About Us <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-about" role="menu" aria-label="About Us">
+          <a role="menuitem" href="/vision">Our Vision</a>
+          <a role="menuitem" href="/team">Our Team</a>
+          <a role="menuitem" href="/board">Our Board</a>
+          <a role="menuitem" href="/careers">Careers</a>
+          <a role="menuitem" href="/contact">Contact Us</a>
+        </div>
+      </div>
+      <a class="navlink" href="/advocacy">Advocacy</a>
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-members">Our Members <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-members" role="menu" aria-label="Our Members">
+          <a role="menuitem" href="/local-boards">Boards</a>
+          <a role="menuitem" href="/affiliates">Affiliates</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-conferences">Conferences <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-conferences" role="menu" aria-label="Conferences">
+          <a role="menuitem" href="/meeting-of-the-minds">Meeting of the Minds</a>
+          <a role="menuitem" href="/workcon">Workcon</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <button class="subtoggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-resources">Resources <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu" id="submenu-resources" role="menu" aria-label="Resources">
+          <a role="menuitem" href="/self-sufficiency-calculator">Self-Sufficiency Calculator</a>
+          <a role="menuitem" href="/webinars">Webinars</a>
+        </div>
+      </div>
+      <a class="navlink" href="/fellowship">Executive Fellowship</a>
+      <a class="btn btn-primary" href="/contact">Contact Us <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="a-hero">
+  <div class="c1" aria-hidden="true"></div><div class="c2" aria-hidden="true"></div><div class="c3" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal">Affiliate Membership</span>
+    <h1 class="reveal d1">Join California's workforce development network</h1>
+    <p class="lead reveal d2">Connect your organization with California's workforce boards, policymakers, and partners shaping the future of California's workforce system.</p>
+    <div class="price reveal d3"><strong>$1,500</strong><span>/ year</span><span class="dot" aria-hidden="true">·</span><span>single organization</span><span class="dot" aria-hidden="true">·</span><span>15% off conferences</span></div>
+  </div>
+</section>
+
+<section style="padding-bottom:24px">
+  <div class="wrap">
+    <div class="benefits">
+      <div class="bcard reveal"><span class="ico" aria-hidden="true">🎟️</span><h3>Conference registration discount</h3><p>15% off WorkCon and Meeting of the Minds registration.</p><span class="hlpill">15% off WorkCon &amp; MMM</span></div>
+      <div class="bcard reveal"><span class="ico" aria-hidden="true">🤝</span><h3>Network access — California's workforce boards</h3><p>Direct connection to California's local workforce development boards. Directors, program staff, policymakers.</p><span class="hlpill">Statewide reach</span></div>
+      <div class="bcard reveal"><span class="ico" aria-hidden="true">🏛️</span><h3>Policy and advocacy representation</h3><p>Legislative intelligence, state and federal advocacy.</p><span class="hlpill">State + federal policy updates</span></div>
+      <div class="bcard reveal"><span class="ico" aria-hidden="true">📬</span><h3>Member communications</h3><p>Weekly CWA Today newsletter, policy briefs, curated resources. Share your org's news with the statewide community.</p><span class="hlpill">Weekly CWA Today newsletter</span></div>
+      <div class="bcard reveal"><span class="ico" aria-hidden="true">📇</span><h3>Directory listing and visibility</h3><p>Listed in CWA's affiliate partner directory.</p><span class="hlpill">Member directory listing</span></div>
+      <div class="bcard reveal"><span class="ico" aria-hidden="true">🗓️</span><h3>Twice-yearly all-member meetings</h3><p>Invitation to two all-member convenings per year with CWA staff: presentations, collaborative working sessions, and direct input on priorities shaping California's workforce system. Field knowledge informs CWA's work.</p><span class="hlpill">2 convenings per year</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:24px;padding-bottom:24px">
+  <div class="wrap">
+    <div class="who reveal">
+      <h2>Who it's for</h2>
+      <p class="sub">Affiliate membership is open to organizations such as:</p>
+      <div class="pills"><span>Nonprofits and CBOs</span><span>Education and training providers</span><span>Community colleges</span><span>Government agencies</span><span>Workforce technology and software vendors</span><span>Research and policy organizations</span><span>Social enterprises</span><span>Consulting and staffing firms</span><span>Employer partners</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="apply" style="padding-top:24px">
+  <div class="wrap">
+    <div class="formcard reveal">
+      <div id="formwrap">
+        <h2>Affiliate membership application</h2>
+        <p class="formsub">Complete this form and a member of the CWA team will follow up within 2–3 business days with an invoice and next steps.</p>
+        <form id="affform" name="affiliate-application" method="POST" action="/become-an-affiliate" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="affiliate-application">
+          <p style="display:none" aria-hidden="true"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <fieldset>
+            <legend>Organization information</legend>
+            <div class="field"><label for="org">Organization name <span class="req" aria-hidden="true">*</span></label><input type="text" id="org" name="org" required autocomplete="organization"><span class="err" id="org-err">This field is required.</span></div>
+            <div class="field"><label for="orgtype">Organization type <span class="req" aria-hidden="true">*</span></label><select id="orgtype" name="orgtype" required><option value="">Select one</option><option>Nonprofit/CBO</option><option>Education or training provider</option><option>Community college</option><option>Government agency</option><option>Workforce technology or software vendor</option><option>Research or policy organization</option><option>Social enterprise</option><option>Consulting or staffing firm</option><option>Employer/private sector</option><option>Other</option></select><span class="err" id="orgtype-err">Please choose an organization type.</span></div>
+            <div class="field"><label for="website">Website</label><input type="url" id="website" name="website" placeholder="https://" autocomplete="url"><span class="err" id="website-err">Please enter a full web address, such as https://example.org.</span></div>
+            <div class="field"><label for="street">Street address <span class="req" aria-hidden="true">*</span></label><input type="text" id="street" name="street" required autocomplete="street-address"><span class="err" id="street-err">This field is required.</span></div>
+            <div class="grid2">
+              <div class="field"><label for="city">City <span class="req" aria-hidden="true">*</span></label><input type="text" id="city" name="city" required autocomplete="address-level2"><span class="err" id="city-err">This field is required.</span></div>
+              <div class="field"><label for="zip">ZIP code <span class="req" aria-hidden="true">*</span></label><input type="text" id="zip" name="zip" required autocomplete="postal-code"><span class="err" id="zip-err">This field is required.</span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Primary contact</legend>
+            <div class="grid2">
+              <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input type="text" id="name" name="name" required autocomplete="name"><span class="err" id="name-err">This field is required.</span></div>
+              <div class="field"><label for="title">Title / role <span class="req" aria-hidden="true">*</span></label><input type="text" id="title" name="title" required autocomplete="organization-title"><span class="err" id="title-err">This field is required.</span></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="email" name="email" required autocomplete="email"><span class="err" id="email-err">Please enter a valid email address.</span></div>
+              <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Connection to California's workforce system</legend>
+            <div class="field"><label for="connection">How does your organization connect to California's local workforce development boards or the people they serve? <span class="req" aria-hidden="true">*</span></label><textarea id="connection" name="connection" required></textarea><span class="err" id="connection-err">This field is required.</span></div>
+            <div class="field"><label for="boards">Which local workforce boards do you currently work with, if any?</label><input type="text" id="boards" name="boards"><span class="help">List by name or region, or leave blank if not applicable</span></div>
+            <div class="grid2">
+              <div class="field"><label for="heard">How did you hear about CWA membership?</label><select id="heard" name="heard"><option value="">Select one</option><option>CWA conference (WorkCon or Meeting of the Minds)</option><option>Referral from a workforce board</option><option>CWA newsletter or email</option><option>CWA website</option><option>Social media</option><option>Referral from a colleague</option><option>Other</option></select></div>
+              <div class="field"><label for="conf">Conference interest</label><select id="conf" name="conf"><option value="">Select one</option><option>Interested in attending WorkCon 2027 (May, San Diego)</option><option>Interested in sponsoring WorkCon 2027</option><option>Interested in both attending and sponsoring</option><option>No conference interest at this time</option></select></div>
+            </div>
+          </fieldset>
+          <div class="feecall"><span class="fee">Annual membership fee: $1,500</span><p>After submitting this form, you'll receive a follow-up from the CWA team with an invoice. Organizations that become conference sponsors receive complimentary affiliate membership as part of their sponsorship package.</p></div>
+          <div class="field"><label for="notes">Notes / anything else</label><textarea id="notes" name="notes"></textarea></div>
+          <div class="consent" id="consent-wrap"><input type="checkbox" id="consent" name="consent" required><label for="consent">I confirm that I am authorized to submit this application on behalf of my organization, and I agree to CWA's membership terms.</label><span class="err" id="consent-err">Please confirm to submit your application.</span></div>
+          <p class="err" id="send-err" role="alert" style="margin-bottom:14px">Sorry, something went wrong and your application was not sent. Please try again, or email <a href="mailto:info@calworkforce.org" style="text-decoration:underline">info@calworkforce.org</a>.</p>
+          <div class="submitrow">
+            <p class="q">Questions? Email <a href="mailto:info@calworkforce.org">info@calworkforce.org</a></p>
+            <button type="submit" class="btn btn-primary">Submit application <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+          </div>
+        </form>
+      </div>
+      <div class="success" id="success" role="status" tabindex="-1">
+        <h3>Application received</h3>
+        <p>A member of the CWA team will follow up within 2–3 business days with an invoice and next steps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="endnote">California Workforce Association · calworkforce.org · Representing California's local workforce development boards</p>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="foot-lockup"><span class="cwa">CWA</span><span class="ef">california workforce association</span></div>
+      <p class="tag">The champion of California's local workforce boards.</p>
+    </div>
+    <nav aria-label="Footer">
+      <div class="col"><h4>Explore</h4><a href="/vision">Our Vision</a><a href="/advocacy">Advocacy</a><a href="/fellowship">Executive Fellowship</a></div>
+      <div class="col"><h4>Our Members</h4><a href="/local-boards">Boards</a><a href="/affiliates">Affiliates</a><a href="/board">Our Board</a></div>
+      <div class="col"><h4>Connect</h4><a href="/contact">Contact</a><a href="https://lp.constantcontactpages.com/su/ulX0Ntk/CWAdistributionlist" target="_blank" rel="noopener">Newsletter</a><a href="/webinars">Webinars</a></div>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+  (function(){
+    var t=document.querySelector('.navtoggle'),n=document.getElementById('primary-nav');
+    if(!t)return;
+    t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);});
+    n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');t.setAttribute('aria-expanded','false');}});
+  })();
+  (function(){
+    var items=[].slice.call(document.querySelectorAll('.has-sub'));
+    function closeAll(except){items.forEach(function(it){if(it!==except){it.querySelector('.submenu').classList.remove('open');it.querySelector('.subtoggle').setAttribute('aria-expanded','false');}});}
+    items.forEach(function(it){
+      var btn=it.querySelector('.subtoggle'),menu=it.querySelector('.submenu');
+      if(!btn||!menu)return;
+      btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);closeAll(it);});
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.has-sub'))closeAll(null);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+  })();
+</script>
+<script>
+  (function(){
+    var form=document.getElementById('affform');
+    if(!form)return;
+    var required=['org','orgtype','street','city','zip','name','title','email','connection'];
+    function setInvalid(id,bad){
+      var el=document.getElementById(id), box=el.closest('.field')||document.getElementById('consent-wrap');
+      box.classList.toggle('invalid',bad);
+      el.setAttribute('aria-invalid',bad?'true':'false');
+      var er=document.getElementById(id+'-err'); if(er){el.setAttribute('aria-describedby',id+'-err');}
+    }
+    function check(id){
+      var el=document.getElementById(id), v=el.value.trim(), bad=false;
+      if(id==='email') bad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      else if(id==='website') bad=v!==''&&!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v);
+      else if(id==='consent') bad=!el.checked;
+      else if(required.indexOf(id)>-1) bad=v==='';
+      setInvalid(id,bad); return !bad;
+    }
+    var all=required.concat(['website','consent']);
+    all.forEach(function(id){
+      var el=document.getElementById(id);
+      el.addEventListener('blur',function(){check(id)});
+      el.addEventListener('input',function(){if((el.closest('.field')||document.getElementById('consent-wrap')).classList.contains('invalid'))check(id)});
+      el.addEventListener('change',function(){if((el.closest('.field')||document.getElementById('consent-wrap')).classList.contains('invalid'))check(id)});
+    });
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var firstBad=null;
+      all.forEach(function(id){if(!check(id)&&!firstBad)firstBad=document.getElementById(id)});
+      if(firstBad){firstBad.focus();return;}
+      var btn=form.querySelector('button[type=submit]'), er=document.getElementById('send-err');
+      er.style.display='none'; btn.disabled=true;
+      var body=new URLSearchParams(new FormData(form)).toString();
+      fetch(form.getAttribute('action'),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+        .then(function(r){
+          if(!r.ok)throw new Error('send failed');
+          document.getElementById('formwrap').style.display='none';
+          var s=document.getElementById('success'); s.style.display='block'; s.focus();
+          s.scrollIntoView({behavior:'smooth',block:'center'});
+        })
+        .catch(function(){er.style.display='block';btn.disabled=false;});
+    });
+  })();
+</script>
+</body>
+</html>
