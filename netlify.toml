@@ -21,3 +21,10 @@
   for = "/meeting-calendar*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# Becerra transition brief (Dec 18, 2026): direct download, linked from a one-pager
+[[headers]]
+  for = "/becerra-brief.pdf"
+  [headers.values]
+    Content-Type = "application/pdf"
+    Content-Disposition = "attachment; filename=\"CWA-Brief-for-the-Becerra-Transition-December-2026.pdf\""
